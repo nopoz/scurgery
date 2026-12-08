@@ -10,6 +10,13 @@ updates:
       interval: weekly
     commit-message:
       prefix: ci
+    # init and analyze must run the same version, but Dependabot treats each
+    # sub-path as its own dependency and would bump them in separate PRs that
+    # cannot pass CI on their own.
+    groups:
+      codeql-action:
+        patterns:
+          - "github/codeql-action*"
 
   - package-ecosystem: gomod
     directory: /
